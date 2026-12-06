@@ -17,7 +17,7 @@
  * generated import instead of failing on it. Output is gitignored.
  */
 import { transform } from "esbuild";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -26,7 +26,12 @@ const REPO_ROOT = join(__dirname, "..");
 const SRC = join(REPO_ROOT, "src/widget/styles.css");
 const OUT = join(REPO_ROOT, "src/widget/styles.gen.ts");
 
-const css = readFileSync(SRC, "utf8");
+// Fork-local overrides, appended after the upstream sheet so they win on
+// source order. Optional: absent upstream, present only on the fork branch.
+const CUSTOM = join(REPO_ROOT, "src/widget/styles.custom.css");
+const css =
+	readFileSync(SRC, "utf8") +
+	(existsSync(CUSTOM) ? `\n${readFileSync(CUSTOM, "utf8")}` : "");
 
 const result = await transform(css, {
 	loader: "css",

@@ -1,0 +1,73 @@
+/* Fork-local overrides: a minimal, mobile-first widget.
+   Appended after styles.css by scripts/build-styles.ts, so equal-specificity
+   rules here win on source order. Upstream class names are not a public API —
+   re-check this file in the browser after every upstream rebase. */
+
+/* --- Composer -------------------------------------------------------------- */
+
+/* Write/Preview tabs and the Markdown toolbar share one header row. Markdown
+   still renders and keyboard shortcuts still work; only the chrome goes. */
+.gr-compose-head { display: none; }
+
+/* The hint row keeps the near-limit counter and the upload status; only the
+   "Styling with Markdown is supported" text and the key hint go. The row
+   itself collapses when neither of those is showing. */
+.gr-md-hint > span:not(.gr-count):not(.gr-upload-status),
+.gr-kbd-hint { display: none; }
+.gr-md-hint:not(:has(> .gr-count:not([hidden]), > .gr-upload-status:not([hidden]))) {
+	display: none;
+}
+
+/* Flat composer: no card in a card, fields sit directly on the page. */
+.gr-compose {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	padding: 0;
+}
+.gr-form textarea { min-height: 3.5em; }
+.gr-form .gr-submit {
+	align-self: flex-end;
+	padding: 0.45rem 1.1rem;
+	font-weight: 600;
+}
+
+/* --- Thread bar ------------------------------------------------------------ */
+
+.gr-threadbar { margin-top: 0; }
+.gr-sort select {
+	background: transparent;
+	border-color: transparent;
+	padding-inline: 0.2rem;
+}
+
+/* --- Comments -------------------------------------------------------------- */
+
+.gr-avatar { width: 32px; height: 32px; }
+.gr-comment { gap: 0.6rem; }
+
+/* Votes and Reply/Report share one row instead of stacking. Everything else
+   in a comment (meta, body, reactions, an open reply form) keeps a full line. */
+.gr-main { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.75rem; }
+.gr-main > * { flex: 0 0 100%; min-width: 0; }
+.gr-main > .gr-votes, .gr-main > .gr-actions { flex: 0 0 auto; margin-top: 0.2rem; }
+/* The reactions row is built between votes and actions; pull the meta, body,
+   votes and actions ahead of it so votes and actions can share a line. */
+.gr-main > .gr-meta, .gr-main > .gr-body { order: -2; }
+.gr-main > .gr-votes, .gr-main > .gr-actions { order: -1; }
+
+/* Bare vote arrows: no circle, still a comfortable tap target on touch. */
+.gr-main .gr-vote {
+	background: transparent;
+	border-color: transparent;
+	min-width: 32px;
+}
+.gr-main .gr-vote[data-mine="1"] {
+	background: transparent;
+	border-color: transparent;
+	color: var(--gr-accent);
+}
+.gr-votes { gap: 0; }
+
+/* Timestamp reads as metadata, not as a link. */
+@media (hover: none) { .gr-permalink { text-decoration: none; } }
